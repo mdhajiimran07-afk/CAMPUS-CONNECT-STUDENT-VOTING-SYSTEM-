@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0F2D7A" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <title>CampusConnect — Platform Owner Admin Console</title>
+  <style>
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --ink: #0F172A;
+  --ink-muted: #475569;
+  --ink-light: #64748B;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --primary: #2563EB;
+  --primary-deep: #0F2D7A;
+  --primary-soft: #EFF6FF;
+  --accent: #EA580C;
+  --accent-soft: #FFF7ED;
+  --success: #059669;
+  --success-soft: #ECFDF5;
+  --danger: #DC2626;
+  --danger-soft: #FEF2F2;
+  --ig-gradient: linear-gradient(135deg, #2563EB 0%, #4F46E5 55%, #7C3AED 100%);
+  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 24px 56px rgba(15, 23, 42, 0.14);
+  --radius: 18px;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0B101B;
+  --surface: #141B2D;
+  --surface-alt: #1C253B;
+  --ink: #F8FAFC;
+  --ink-muted: #CBD5E1;
+  --ink-light: #94A3B8;
+  --border: #26324B;
+  --border-strong: #374667;
+  --primary: #60A5FA;
+  --primary-deep: #3B82F6;
+  --primary-soft: rgba(59, 130, 246, 0.14);
+  --accent: #FB923C;
+  --accent-soft: rgba(251, 146, 60, 0.15);
+  --success: #34D399;
+  --success-soft: rgba(16, 185, 129, 0.14);
+  --danger: #FB7185;
+  --danger-soft: rgba(244, 63, 94, 0.15);
+  --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.6);
+}
+
+*, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  touch-action: pan-y;
+  overscroll-behavior-x: none;
+  overscroll-behavior-y: contain;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  font-size: clamp(0.9375rem, 0.9rem + 0.18vw, 1rem);
+  -webkit-font-smoothing: antialiased;
+}
+
+.icon-svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+.icon-svg.sm { width: 15px; height: 15px; }
+.icon-svg.lg { width: 24px; height: 24px; }
+
+button, input, select { font-family: inherit; font-size: 16px; touch-action: manipulation; }
+
+:focus-visible {
+  outline: 2.5px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.animate-enter {
+  animation: fadeSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter { animation: none; }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.6rem 1.15rem;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), filter 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.04); }
+.btn:active:not(:disabled) { transform: scale(0.96); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.btn-primary {
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+  color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+}
+.btn-gold {
+  background: var(--ig-gradient);
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);
+}
+.btn-success {
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(5, 150, 105, 0.24);
+}
+.btn-danger {
+  background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(220, 38, 38, 0.22);
+}
+.btn-outline {
+  background: var(--surface-alt);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+.btn-outline:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+.btn-sm { min-height: 40px; padding: 0.42rem 0.85rem; font-size: 0.82rem; border-radius: 10px; }
+
+.auth-screen {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: max(1.25rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1.25rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  background: radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.14), transparent 45%), radial-gradient(circle at 88% 90%, rgba(124, 58, 237, 0.12), transparent 45%), var(--bg);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: clamp(1.35rem, 3vw, 2rem);
+  box-shadow: var(--shadow-lg);
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+.auth-shield {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--ig-gradient);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 10px 22px rgba(79, 70, 229, 0.28);
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 0.5rem;
+  background: var(--surface-alt);
+  padding: 0.32rem;
+  border-radius: 14px;
+  margin-bottom: 1.25rem;
+}
+.auth-tab {
+  min-height: 44px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.auth-tab.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.field { margin-bottom: 0.95rem; }
+.field label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--ink-muted); margin-bottom: 0.34rem; }
+.input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.65rem 0.9rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: calc(0.75rem + env(safe-area-inset-top)) clamp(0.9rem, 3vw, 2rem) 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+:root[data-theme="dark"] .topbar { background: rgba(20, 27, 45, 0.88); }
+
+.tenant-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  background: var(--primary-deep);
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.content {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(1rem, 2.5vw, 1.75rem) clamp(0.9rem, 2.5vw, 1.5rem) calc(2rem + env(safe-area-inset-bottom));
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+.page-header h1 { margin: 0; font-size: clamp(1.3rem, 1.15rem + 0.8vw, 1.7rem); letter-spacing: -0.025em; }
+.page-header p { margin: 0.25rem 0 0; color: var(--ink-muted); font-size: 0.9rem; }
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  box-shadow: var(--shadow-sm);
+}
+.kpi-card.warn { border-top-color: var(--accent); }
+.kpi-label { font-size: 0.72rem; font-weight: 700; color: var(--ink-light); text-transform: uppercase; letter-spacing: 0.05em; }
+.kpi-value { font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem); font-weight: 800; color: var(--ink); margin: 0.22rem 0 0.1rem; font-variant-numeric: tabular-nums; }
+.kpi-sub { font-size: 0.78rem; color: var(--ink-muted); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(1rem, 2vw, 1.35rem);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.2rem;
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.95rem;
+  flex-wrap: wrap;
+}
+.card-title { margin: 0; font-size: 1.04rem; font-weight: 800; display: inline-flex; align-items: center; gap: 0.45rem; }
+
+.candidate-item {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  background: var(--surface-alt);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.26rem 0.68rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+.badge-green { background: var(--success-soft); color: var(--success); }
+.badge-amber { background: var(--accent-soft); color: var(--accent); }
+.badge-red { background: var(--danger-soft); color: var(--danger); }
+.badge-navy { background: var(--primary-deep); color: #FFFFFF; }
+.badge-slate { background: var(--surface-alt); color: var(--ink-muted); border: 1px solid var(--border); }
+
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; touch-action: pan-x pan-y; overscroll-behavior-x: contain; }
+table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+th { text-align: left; padding: 0.65rem 0.75rem; border-bottom: 2px solid var(--border); color: var(--ink-light); font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.04em; }
+td { padding: 0.7rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+
+.brand-mark {
+  border-radius: 11px;
+  background: var(--ig-gradient);
+  color: #FFFFFF;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78rem; }
+.alert { padding: 0.78rem 0.95rem; border-radius: 12px; font-size: 0.85rem; margin-bottom: 0.9rem; border: 1px solid transparent; }
+.alert-danger { background: var(--danger-soft); color: var(--danger); border-color: rgba(220, 38, 38, 0.24); }
+.alert-info { background: var(--primary-soft); color: var(--primary-deep); border-color: rgba(37, 99, 235, 0.22); }
+:root[data-theme="dark"] .alert-info { color: var(--primary); }
+
+.action-row { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+
+.toast-root {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  z-index: 90;
+}
+.toast {
+  background: var(--primary-deep);
+  color: #FFFFFF;
+  padding: 0.78rem 1.1rem;
+  border-radius: 14px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  max-width: 360px;
+}
+.toast.error { background: var(--danger); }
+.toast.success { background: var(--success); }
+
+@media (max-width: 900px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .action-row.two-col { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .toast-root { left: 0.85rem; right: 0.85rem; }
+  .toast { max-width: 100%; }
+}
+  </style>
+</head>
+<body>
+  <div id="admin-app"></div>
+  <div id="toast-root" class="toast-root"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+  <script>
+(function (global) {
+  const firebaseConfig = {
+    apiKey: 'AIzaSyDvLp3fCd_BC13-QOK6ZqfVKUHmWRXRYSg',
+    authDomain: 'voting-system-cf942.firebaseapp.com',
+    projectId: 'voting-system-cf942',
+    storageBucket: 'voting-system-cf942.firebasestorage.app',
+    messagingSenderId: '88150656403',
+    appId: '1:88150656403:web:a99b2ffe28ba904ef19466',
+    measurementId: 'G-0K5M769P0D',
+  };
+
+  function initFirebase() {
+    if (typeof global.firebase === 'undefined') {
+      return { ready: false, reason: 'sdk_missing', config: firebaseConfig };
+    }
+    if (!global.firebase.apps.length) {
+      global.firebase.initializeApp(firebaseConfig);
+    }
+    return {
+      ready: true,
+      app: global.firebase.app(),
+      auth: global.firebase.auth(),
+      db: global.firebase.firestore(),
+      config: firebaseConfig,
+    };
+  }
+
+  global.CampusConfig = { firebaseConfig, initFirebase };
+})(window);
+  </script>
+
+  <script>
+(function (global) {
+  function getBackend() {
+    const res = global.CampusConfig.initFirebase();
+    if (!res.ready) {
+      throw new Error('Authentication backend unavailable. Check your internet connection and reload.');
+    }
+    return res;
+  }
+
+  function formatError(err, step = '') {
+    const code = err?.code || '';
+    if (code === 'permission-denied') {
+      const where = step ? ` (${step})` : '';
+      return `Database permission denied${where}. Ensure your Owner account and firestore.rules are published.`;
+    }
+    if (code === 'auth/email-already-in-use') return 'This email already has an account. Sign in via Owner Login instead.';
+    if (code === 'auth/invalid-email') return 'Please enter a valid email address.';
+    if (code === 'auth/weak-password') return 'Password must be at least 8 characters.';
+    if (code === 'auth/user-not-found' || code === 'auth/wrong-password' || code === 'auth/invalid-credential') {
+      return 'Invalid Owner email or password.';
+    }
+    if (code === 'unavailable') return 'Network unavailable. Check your internet connection.';
+    return err?.message || 'Unable to complete request.';
+  }
+
+  function dedupeInvites(list) {
+    const map = new Map();
+    for (const item of list || []) {
+      const em = String(item?.email || item?.id || '').trim().toLowerCase();
+      if (!em) continue;
+      map.set(em, { ...item, id: em, email: em });
+    }
+    return Array.from(map.values()).sort((a, b) => (a.email || '').localeCompare(b.email || ''));
+  }
+
+  function subscribeAuth(callback) {
+    const res = global.CampusConfig.initFirebase();
+    if (!res.ready) return () => {};
+    return res.auth.onAuthStateChanged(callback);
+  }
+
+  async function signOut() {
+    const { auth } = getBackend();
+    await auth.signOut();
+  }
+
+  async function checkPlatformOwner(uid) {
+    if (!uid) return { claimed: false, isOwner: false, owner: null };
+    const { db } = getBackend();
+    const snap = await db.collection('platform_config').doc('owner').get().catch(() => null);
+    if (!snap || !snap.exists) return { claimed: false, isOwner: false, owner: null };
+    const data = snap.data() || {};
+    return { claimed: true, isOwner: Boolean(data.ownerUid && data.ownerUid === uid), owner: data };
+  }
+
+  async function claimPlatformOwner({ email, password, fullName }) {
+    const { auth, db } = getBackend();
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    let cred;
+    let createdNew = false;
+    try {
+      cred = await auth.createUserWithEmailAndPassword(cleanEmail, password);
+      createdNew = true;
+    } catch (err) {
+      if (err?.code === 'auth/email-already-in-use') {
+        cred = await auth.signInWithEmailAndPassword(cleanEmail, password);
+      } else {
+        throw new Error(formatError(err));
+      }
+    }
+    const uid = cred.user.uid;
+    const ownerCheck = await checkPlatformOwner(uid);
+    if (ownerCheck.claimed) {
+      if (ownerCheck.isOwner) return { uid, ...ownerCheck.owner };
+      await auth.signOut().catch(() => {});
+      throw new Error(`Admin control is already claimed by ${ownerCheck.owner?.ownerEmail || 'another owner'}. Sign in with that Owner account.`);
+    }
+    const payload = {
+      ownerUid: uid,
+      ownerEmail: cleanEmail,
+      ownerName: String(fullName || 'App Owner').trim(),
+      createdAt: new Date().toISOString(),
+    };
+    try {
+      await db.collection('platform_config').doc('owner').set(payload);
+      return payload;
+    } catch (err) {
+      if (createdNew) await cred.user.delete().catch(() => {});
+      throw new Error(formatError(err, 'claim_owner'));
+    }
+  }
+
+  async function loginPlatformOwner(email, password) {
+    const { auth } = getBackend();
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    const cred = await auth.signInWithEmailAndPassword(cleanEmail, password);
+    const check = await checkPlatformOwner(cred.user.uid);
+    if (!check.claimed) {
+      await auth.signOut().catch(() => {});
+      throw new Error('No Platform Owner set yet. Use "First-Time Owner Setup" tab to claim Admin Control.');
+    }
+    if (!check.isOwner) {
+      await auth.signOut().catch(() => {});
+      throw new Error('Access denied. This account does not have Platform Owner privileges.');
+    }
+    return check.owner;
+  }
+
+  async function assertOwnerSession() {
+    const { auth } = getBackend();
+    const cur = auth.currentUser;
+    if (!cur) throw new Error('Authentication required. Please log in as Platform Owner.');
+    const check = await checkPlatformOwner(cur.uid);
+    if (!check.isOwner) throw new Error('Unauthorized session. Platform Owner credentials required.');
+    return check.owner;
+  }
+
+  async function loadDbControlDashboard() {
+    await assertOwnerSession();
+    const { db } = getBackend();
+    const [commsSnap, usersSnap, invitesSnap, electionsSnap, paymentsSnap, fpSnap] = await Promise.all([
+      db.collection('communities').get(),
+      db.collection('users').get().catch(() => ({ docs: [] })),
+      db.collection('student_invites').get().catch(() => ({ docs: [] })),
+      db.collection('elections').get().catch(() => ({ docs: [] })),
+      db.collection('community_payments').get().catch(() => ({ docs: [] })),
+      db.collection('face_profiles').get().catch(() => ({ docs: [] })),
+    ]);
+
+    const communities = commsSnap.docs
+      .map((d) => {
+        const data = d.data() || {};
+        return { id: d.id, approvalStatus: data.approvalStatus || 'approved', ...data };
+      })
+      .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+    const users = usersSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    const invites = invitesSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    const elections = electionsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    const payments = paymentsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    const faceProfilesCount = fpSnap.docs.length;
+
+    return { communities, users, invites, elections, payments, faceProfilesCount };
+  }
+
+  async function reviewCommunityApproval(commId, status) {
+    await assertOwnerSession();
+    const { db } = getBackend();
+    const clean = status === 'approved' ? 'approved' : status === 'rejected' ? 'rejected' : 'pending_owner_approval';
+    await db.collection('communities').doc(commId).update({
+      approvalStatus: clean,
+      ownerReviewedAt: new Date().toISOString(),
+    });
+    return clean;
+  }
+
+  async function inspectCommunityDb(commId) {
+    await assertOwnerSession();
+    const { db } = getBackend();
+    const commRef = db.collection('communities').doc(commId);
+    const [clsSnap, invSnap, usrSnap, elSnap] = await Promise.all([
+      commRef.collection('classrooms').get().catch(() => ({ docs: [] })),
+      db.collection('student_invites').where('communityId', '==', commId).get().catch(() => ({ docs: [] })),
+      db.collection('users').where('communityId', '==', commId).get().catch(() => ({ docs: [] })),
+      db.collection('elections').where('communityId', '==', commId).get().catch(() => ({ docs: [] })),
+    ]);
+    return {
+      commId,
+      classrooms: clsSnap.docs.map((d) => ({ id: d.id, ...d.data() })),
+      invites: dedupeInvites(invSnap.docs.map((d) => ({ id: d.id, ...d.data() }))),
+      users: usrSnap.docs.map((d) => ({ id: d.id, ...d.data() })),
+      elections: elSnap.docs.map((d) => ({ id: d.id, ...d.data() })),
+    };
+  }
+
+  async function removeStudentInvite(commId, email, studentUid, inviteId = '') {
+    await assertOwnerSession();
+    const { db } = getBackend();
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    const uidsToDelete = new Set();
+    if (studentUid) uidsToDelete.add(studentUid);
+
+    const inviteIds = Array.from(new Set([cleanEmail, inviteId, email].filter(Boolean)));
+    let primaryDeleted = false;
+    let lastInviteErr = null;
+    for (const id of inviteIds) {
+      try {
+        await db.collection('student_invites').doc(id).delete();
+        primaryDeleted = true;
+      } catch (err) {
+        lastInviteErr = err;
+      }
+    }
+    if (!primaryDeleted && lastInviteErr) {
+      throw new Error(formatError(lastInviteErr));
+    }
+
+    const [invSnap, usersSnap, fpSnap, sigSnap] = await Promise.all([
+      db.collection('student_invites').where('communityId', '==', commId).get().catch(() => ({ docs: [] })),
+      db.collection('users').where('communityId', '==', commId).get().catch(() => ({ docs: [] })),
+      db.collection('face_profiles').where('communityId', '==', commId).get().catch(() => ({ docs: [] })),
+      db.collection('face_signatures').where('communityId', '==', commId).get().catch(() => ({ docs: [] })),
+    ]);
+
+    const deleteOps = [];
+    for (const d of invSnap.docs || []) {
+      const data = d.data() || {};
+      if (String(data.email || d.id || '').trim().toLowerCase() === cleanEmail) {
+        if (data.studentUid) uidsToDelete.add(data.studentUid);
+        deleteOps.push(db.collection('student_invites').doc(d.id).delete().catch(() => {}));
+      }
+    }
+    for (const d of usersSnap.docs || []) {
+      const data = d.data() || {};
+      if (String(data.email || '').trim().toLowerCase() === cleanEmail || d.id === studentUid) {
+        uidsToDelete.add(d.id);
+        deleteOps.push(db.collection('users').doc(d.id).delete().catch(() => {}));
+      }
+    }
+    for (const d of fpSnap.docs || []) {
+      const data = d.data() || {};
+      if (String(data.email || '').trim().toLowerCase() === cleanEmail || uidsToDelete.has(d.id)) {
+        uidsToDelete.add(d.id);
+        deleteOps.push(db.collection('face_profiles').doc(d.id).delete().catch(() => {}));
+      }
+    }
+    for (const d of sigSnap.docs || []) {
+      const data = d.data() || {};
+      if (String(data.email || '').trim().toLowerCase() === cleanEmail || uidsToDelete.has(data.uid)) {
+        deleteOps.push(db.collection('face_signatures').doc(d.id).delete().catch(() => {}));
+      }
+    }
+    await Promise.all(deleteOps);
+    return Array.from(uidsToDelete);
+  }
+
+  async function deleteCommunityCascade(commId, code = '') {
+    await assertOwnerSession();
+    const { db } = getBackend();
+    const [invSnap, usrSnap, fpSnap, sigSnap, elSnap, clsSnap, annSnap, actSnap] = await Promise.all([
+      db.collection('student_invites').where('communityId', '==', commId).get().catch(() => ({ docs: [] })),
+      db.collection('users').where('communityId', '==', commId).get().catch(() => ({ docs: [] })),
+      db.collection('face_profiles').where('communityId', '==', commId).get().catch(() => ({ docs: [] })),
+      db.collection('face_signatures').where('communityId', '==', commId).get().catch(() => ({ docs: [] })),
+      db.collection('elections').where('communityId', '==', commId).get().catch(() => ({ docs: [] })),
+      db.collection('communities').doc(commId).collection('classrooms').get().catch(() => ({ docs: [] })),
+      db.collection('communities').doc(commId).collection('announcements').get().catch(() => ({ docs: [] })),
+      db.collection('communities').doc(commId).collection('activities').get().catch(() => ({ docs: [] })),
+    ]);
+    const ops = [];
+    for (const d of invSnap.docs) ops.push(db.collection('student_invites').doc(d.id).delete().catch(() => {}));
+    for (const d of usrSnap.docs) ops.push(db.collection('users').doc(d.id).delete().catch(() => {}));
+    for (const d of fpSnap.docs) ops.push(db.collection('face_profiles').doc(d.id).delete().catch(() => {}));
+    for (const d of sigSnap.docs) ops.push(db.collection('face_signatures').doc(d.id).delete().catch(() => {}));
+    for (const d of elSnap.docs) ops.push(db.collection('elections').doc(d.id).delete().catch(() => {}));
+    for (const d of clsSnap.docs) ops.push(d.ref.delete().catch(() => {}));
+    for (const d of annSnap.docs) ops.push(d.ref.delete().catch(() => {}));
+    for (const d of actSnap.docs) ops.push(d.ref.delete().catch(() => {}));
+    if (code) ops.push(db.collection('community_codes').doc(code.trim().toUpperCase()).delete().catch(() => {}));
+    await Promise.all(ops);
+    await db.collection('communities').doc(commId).delete();
+  }
+
+  global.AdminStore = {
+    formatError,
+    subscribeAuth,
+    signOut,
+    checkPlatformOwner,
+    claimPlatformOwner,
+    loginPlatformOwner,
+    loadDbControlDashboard,
+    reviewCommunityApproval,
+    inspectCommunityDb,
+    removeStudentInvite,
+    deleteCommunityCascade,
+  };
+})(window);
+  </script>
+
+  <script>
+(function () {
+  const Store = window.AdminStore;
+  const Config = window.CampusConfig;
+
+  const ICONS = {
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+    lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    refresh: '<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>',
+    eye: '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+    trash: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+    logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+    moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+    db: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
+  };
+
+  function icon(name, cls = '') {
+    const body = ICONS[name] || '';
+    return `<svg class="icon-svg ${cls}" viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`;
+  }
+
+  const state = {
+    isBooting: true,
+    authTab: 'login',
+    authBusy: false,
+    authError: '',
+    verifiedOwner: false,
+    ownerUser: null,
+    dbDashboard: null,
+    dbInspected: null,
+    dbSearch: '',
+    theme: (typeof localStorage !== 'undefined' && localStorage.getItem('campusconnect_theme') === 'dark') ? 'dark' : 'light',
+  };
+
+  function applyTheme(next) {
+    state.theme = next === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', state.theme);
+    try { localStorage.setItem('campusconnect_theme', state.theme); } catch {}
+  }
+  applyTheme(state.theme);
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function formatDateTime(ms) {
+    if (!ms) return '—';
+    return new Date(ms).toLocaleString(undefined, { month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+  }
+
+  function toast(msg, type = 'info') {
+    const root = document.getElementById('toast-root');
+    if (!root) return;
+    const el = document.createElement('div');
+    el.className = `toast ${type}`;
+    el.textContent = msg;
+    root.appendChild(el);
+    setTimeout(() => el.remove(), 4000);
+  }
+
+  function renderCommunityLogoHtml(comm, sizePx = 36) {
+    if (comm?.logoDataUrl) {
+      return `<img src="${comm.logoDataUrl}" alt="${escapeHtml(comm.name || 'Community')}" style="width:${sizePx}px; height:${sizePx}px; border-radius:10px; object-fit:cover; border:1px solid var(--border); flex-shrink:0;" />`;
+    }
+    const initials = String(comm?.name || 'C').trim().slice(0, 1).toUpperCase() || 'C';
+    return `<div class="brand-mark" style="width:${sizePx}px; height:${sizePx}px; font-size:${Math.round(sizePx * 0.44)}px;">${escapeHtml(initials)}</div>`;
+  }
+
+  function renderAuthGate() {
+    const root = document.getElementById('admin-app');
+    if (!root) return;
+
+    if (state.isBooting) {
+      root.innerHTML = `
+        <div class="auth-screen">
+          <div class="auth-card animate-enter" style="text-align:center;">
+            <div class="auth-shield" style="margin:0 auto 1rem;">${icon('shield', 'lg')}</div>
+            <h1 style="margin:0 0 0.35rem; font-size:1.3rem;">Verifying Owner Session</h1>
+            <p style="margin:0; color:var(--ink-muted); font-size:0.9rem;">Checking platform administrator credentials...</p>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    root.innerHTML = `
+      <div class="auth-screen">
+        <div class="auth-card animate-enter">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem;">
+            <div class="auth-brand">
+              <div class="auth-shield">${icon('shield', 'lg')}</div>
+              <div>
+                <h1 style="margin:0; font-size:1.25rem; letter-spacing:-0.02em;">Admin Control Gate</h1>
+                <div style="font-size:0.8rem; color:var(--ink-muted); font-weight:600;">CampusConnect Platform Owner Access</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="adm-theme-btn" aria-label="Toggle theme">
+              ${icon(state.theme === 'dark' ? 'sun' : 'moon', 'sm')}
+            </button>
+          </div>
+
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab ${state.authTab === 'login' ? 'active' : ''}" data-admtab="login">Owner Login</button>
+            <button type="button" class="auth-tab ${state.authTab === 'claim' ? 'active' : ''}" data-admtab="claim">First-Time Setup</button>
+          </div>
+
+          ${state.authError ? `<div class="alert alert-danger" role="alert">${escapeHtml(state.authError)}</div>` : ''}
+
+          ${
+            state.authTab === 'login'
+              ? `
+              <form id="adm-login-form">
+                <div class="field">
+                  <label for="adm-email">Owner Email</label>
+                  <input class="input" type="email" id="adm-email" required autocomplete="username" placeholder="owner@college.edu" />
+                </div>
+                <div class="field">
+                  <label for="adm-pass">Owner Password</label>
+                  <input class="input" type="password" id="adm-pass" required autocomplete="current-password" placeholder="Enter owner password" />
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;" id="adm-login-btn">
+                  ${icon('lock', 'sm')} Unlock Admin Console
+                </button>
+              </form>
+            `
+              : `
+              <p style="font-size:0.83rem; color:var(--ink-muted); margin-top:0;">
+                One-time Owner claim. Only this credential will ever be authorized to approve new Host communities and inspect the database.
+              </p>
+              <form id="adm-claim-form">
+                <div class="field">
+                  <label for="admc-name">Owner Full Name</label>
+                  <input class="input" id="admc-name" required placeholder="Your Full Name" />
+                </div>
+                <div class="field">
+                  <label for="admc-email">Owner Email</label>
+                  <input class="input" type="email" id="admc-email" required placeholder="you@gmail.com" />
+                </div>
+                <div class="field">
+                  <label for="admc-pass">Owner Password (min 8 characters)</label>
+                  <input class="input" type="password" id="admc-pass" minlength="8" required placeholder="Strong password" />
+                </div>
+                <button type="submit" class="btn btn-gold" style="width:100%;" id="adm-claim-btn">
+                  ${icon('shield', 'sm')} Claim Owner Access
+                </button>
+              </form>
+            `
+          }
+        </div>
+      </div>
+    `;
+
+    document.getElementById('adm-theme-btn')?.addEventListener('click', () => {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+      render();
+    });
+
+    document.querySelectorAll('[data-admtab]').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.authTab = b.getAttribute('data-admtab');
+        state.authError = '';
+        render();
+      });
+    });
+
+    document.getElementById('adm-login-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('adm-login-btn');
+      btn.disabled = true;
+      btn.textContent = 'Verifying...';
+      state.authError = '';
+      state.authBusy = true;
+      try {
+        const owner = await Store.loginPlatformOwner(
+          document.getElementById('adm-email').value,
+          document.getElementById('adm-pass').value
+        );
+        state.ownerUser = owner;
+        state.verifiedOwner = true;
+        state.dbDashboard = await Store.loadDbControlDashboard();
+        toast('Admin control unlocked.', 'success');
+        render();
+      } catch (err) {
+        state.verifiedOwner = false;
+        state.ownerUser = null;
+        state.dbDashboard = null;
+        state.authError = Store.formatError(err);
+        toast(state.authError, 'error');
+        render();
+      } finally {
+        state.authBusy = false;
+      }
+    });
+
+    document.getElementById('adm-claim-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('adm-claim-btn');
+      btn.disabled = true;
+      btn.textContent = 'Setting Up...';
+      state.authError = '';
+      state.authBusy = true;
+      try {
+        const owner = await Store.claimPlatformOwner({
+          fullName: document.getElementById('admc-name').value,
+          email: document.getElementById('admc-email').value,
+          password: document.getElementById('admc-pass').value,
+        });
+        state.ownerUser = owner;
+        state.verifiedOwner = true;
+        state.dbDashboard = await Store.loadDbControlDashboard();
+        toast('Platform Owner configured.', 'success');
+        render();
+      } catch (err) {
+        state.verifiedOwner = false;
+        state.ownerUser = null;
+        state.dbDashboard = null;
+        state.authError = Store.formatError(err);
+        toast(state.authError, 'error');
+        render();
+      } finally {
+        state.authBusy = false;
+      }
+    });
+  }
+
+  function renderAdminConsole() {
+    if (!state.verifiedOwner || !state.ownerUser) {
+      renderAuthGate();
+      return;
+    }
+
+    const owner = state.ownerUser;
+    const dbData = state.dbDashboard || { communities: [], users: [], invites: [], elections: [], payments: [], faceProfilesCount: 0 };
+    const comms = dbData.communities || [];
+    const pendingComms = comms.filter((c) => c.approvalStatus === 'pending_owner_approval');
+    const approvedComms = comms.filter((c) => c.approvalStatus === 'approved');
+    const q = String(state.dbSearch || '').trim().toLowerCase();
+    const filteredComms = q
+      ? comms.filter(
+          (c) =>
+            String(c.name || '').toLowerCase().includes(q) ||
+            String(c.code || '').toLowerCase().includes(q) ||
+            String(c.hostName || '').toLowerCase().includes(q)
+        )
+      : comms;
+
+    document.getElementById('admin-app').innerHTML = `
+      <header class="topbar">
+        <div style="display:flex; gap:0.55rem; align-items:center; flex-wrap:wrap;">
+          <span class="tenant-pill">${icon('shield', 'sm')} Database Control</span>
+          <span class="badge badge-green">${escapeHtml(owner.ownerEmail || '')}</span>
+        </div>
+        <div class="action-row">
+          <button type="button" class="btn btn-outline btn-sm" id="adm-theme-btn" aria-label="Toggle theme">
+            ${icon(state.theme === 'dark' ? 'sun' : 'moon', 'sm')}
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" id="dbc-refresh-btn">
+            ${icon('refresh', 'sm')} Refresh DB
+          </button>
+          <button type="button" class="btn btn-danger btn-sm" id="dbc-logout-btn">
+            ${icon('logout', 'sm')} Sign Out
+          </button>
+        </div>
+      </header>
+
+      <main class="content animate-enter">
+        <div class="page-header">
+          <div>
+            <h1>Master Database & Host Approval Console</h1>
+            <p>Approve newly created Host communities, inspect database records, and manage student accounts.</p>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card warn">
+            <div class="kpi-label">Pending Approvals</div>
+            <div class="kpi-value">${pendingComms.length}</div>
+            <div class="kpi-sub">Awaiting owner approval</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Communities</div>
+            <div class="kpi-value">${comms.length}</div>
+            <div class="kpi-sub">${approvedComms.length} approved live</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Registered Users</div>
+            <div class="kpi-value">${(dbData.users || []).length}</div>
+            <div class="kpi-sub">${(dbData.invites || []).length} invites &bull; ${dbData.faceProfilesCount} faces</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Elections</div>
+            <div class="kpi-value">${(dbData.elections || []).length}</div>
+            <div class="kpi-sub">Across all communities</div>
+          </div>
+        </div>
+
+        <div class="card" style="${pendingComms.length > 0 ? 'border-left:4px solid var(--accent);' : ''}">
+          <div class="card-header">
+            <h2 class="card-title">${icon('shield')} New Host Community Approval Queue (${pendingComms.length})</h2>
+          </div>
+          ${
+            pendingComms.length === 0
+              ? '<p style="color:var(--ink-light); margin:0;">No new Host communities pending your approval.</p>'
+              : `<div style="display:grid; gap:0.75rem;">
+                  ${pendingComms
+                    .map(
+                      (c) => `
+                    <div class="candidate-item">
+                      <div style="display:flex; gap:0.8rem; align-items:center;">
+                        ${renderCommunityLogoHtml(c, 46)}
+                        <div>
+                          <strong>${escapeHtml(c.name)}</strong> <span class="badge badge-navy">${escapeHtml(c.code)}</span> <span class="badge badge-amber">Rs ${escapeHtml(c.feePaidInr || 10)}</span>
+                          <div style="font-size:0.82rem; color:var(--ink-muted);">Host: <strong>${escapeHtml(c.hostName || '—')}</strong> &bull; Created ${escapeHtml(formatDateTime(Date.parse(c.createdAt)))}</div>
+                          <div class="mono" style="color:var(--ink-light);">Ref: ${escapeHtml(c.paymentRef || c.id)}</div>
+                        </div>
+                      </div>
+                      <div class="action-row two-col">
+                        <button type="button" class="btn btn-success btn-sm" data-db-approve="${escapeHtml(c.id)}">${icon('check', 'sm')} Approve Host</button>
+                        <button type="button" class="btn btn-danger btn-sm" data-db-reject="${escapeHtml(c.id)}">${icon('x', 'sm')} Reject</button>
+                      </div>
+                    </div>
+                  `
+                    )
+                    .join('')}
+                </div>`
+          }
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">${icon('db')} All Communities Database (${comms.length})</h2>
+            <input class="input" id="dbc-search-input" value="${escapeHtml(state.dbSearch)}" placeholder="Filter communities..." style="max-width:260px; min-height:42px;" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Community</th><th>Host</th><th>Users / Elections</th><th>Status</th><th>Database Actions</th></tr></thead>
+              <tbody>
+                ${
+                  filteredComms.length === 0
+                    ? '<tr><td colspan="5" style="color:var(--ink-light);">No matching communities.</td></tr>'
+                    : filteredComms
+                        .map((c) => {
+                          const uCnt = (dbData.users || []).filter((u) => u.communityId === c.id).length;
+                          const invCnt = (dbData.invites || []).filter((i) => i.communityId === c.id).length;
+                          const elCnt = (dbData.elections || []).filter((e) => e.communityId === c.id).length;
+                          const st = c.approvalStatus || 'approved';
+                          return `
+                            <tr>
+                              <td>
+                                <div style="display:flex; gap:0.55rem; align-items:center;">
+                                  ${renderCommunityLogoHtml(c, 34)}
+                                  <div><strong>${escapeHtml(c.name)}</strong><br><span class="mono" style="color:var(--ink-light);">${escapeHtml(c.code)}</span></div>
+                                </div>
+                              </td>
+                              <td>${escapeHtml(c.hostName || '—')}<br><span style="font-size:0.76rem; color:var(--ink-light);">Rs ${escapeHtml(c.feePaidInr || 10)}</span></td>
+                              <td>${uCnt} users &bull; ${invCnt} invites<br><span style="font-size:0.76rem; color:var(--ink-light);">${elCnt} election(s)</span></td>
+                              <td><span class="badge ${st === 'approved' ? 'badge-green' : st === 'rejected' ? 'badge-red' : 'badge-amber'}">${escapeHtml(st.replace(/_/g, ' '))}</span></td>
+                              <td>
+                                <div class="action-row">
+                                  ${st !== 'approved' ? `<button class="btn btn-success btn-sm" data-db-approve="${escapeHtml(c.id)}">${icon('check', 'sm')} Approve</button>` : `<button class="btn btn-outline btn-sm" data-db-reject="${escapeHtml(c.id)}">Suspend</button>`}
+                                  <button class="btn btn-outline btn-sm" data-db-inspect="${escapeHtml(c.id)}">${icon('eye', 'sm')} Inspect</button>
+                                  <button class="btn btn-danger btn-sm" data-db-del="${escapeHtml(c.id)}" data-db-code="${escapeHtml(c.code || '')}">${icon('trash', 'sm')} Delete</button>
+                                </div>
+                              </td>
+                            </tr>
+                          `;
+                        })
+                        .join('')
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        ${
+          state.dbInspected
+            ? `
+          <div class="card animate-enter" id="db-inspect-panel">
+            <div class="card-header">
+              <h2 class="card-title">Database Inspector — ${escapeHtml(comms.find((x) => x.id === state.dbInspected.commId)?.name || state.dbInspected.commId)}</h2>
+              <button type="button" class="btn btn-outline btn-sm" id="db-inspect-close">${icon('x', 'sm')} Close</button>
+            </div>
+            <p style="font-size:0.85rem; color:var(--ink-muted); margin-top:0;">
+              Classrooms: ${state.dbInspected.classrooms.length} &bull; Invites: ${state.dbInspected.invites.length} &bull; Users: ${state.dbInspected.users.length} &bull; Elections: ${state.dbInspected.elections.length}
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Email</th><th>Name</th><th>Classroom</th><th>Status</th><th>Delete Record</th></tr></thead>
+                <tbody>
+                  ${
+                    state.dbInspected.invites.length === 0
+                      ? '<tr><td colspan="5" style="color:var(--ink-light);">No student records in this community.</td></tr>'
+                      : state.dbInspected.invites
+                          .map(
+                            (s) => `
+                          <tr>
+                            <td class="mono">${escapeHtml(s.email)}</td>
+                            <td>${escapeHtml(s.fullName || '—')}</td>
+                            <td>${escapeHtml(s.classroomName || '—')}</td>
+                            <td><span class="badge badge-slate">${escapeHtml(s.onboardingStatus)}</span></td>
+                            <td><button type="button" class="btn btn-danger btn-sm" data-db-del-stu="${escapeHtml(s.email)}" data-db-del-uid="${escapeHtml(s.studentUid || '')}" data-db-del-comm="${escapeHtml(state.dbInspected.commId)}">${icon('trash', 'sm')} Delete Record</button></td>
+                          </tr>
+                        `
+                          )
+                          .join('')
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+            : ''
+        }
+      </main>
+    `;
+
+    document.getElementById('adm-theme-btn')?.addEventListener('click', () => {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+      render();
+    });
+
+    document.getElementById('dbc-logout-btn')?.addEventListener('click', async () => {
+      state.authBusy = true;
+      try {
+        await Store.signOut();
+        state.verifiedOwner = false;
+        state.ownerUser = null;
+        state.dbDashboard = null;
+        state.dbInspected = null;
+        render();
+      } finally {
+        state.authBusy = false;
+      }
+    });
+
+    document.getElementById('dbc-refresh-btn')?.addEventListener('click', async () => {
+      try {
+        state.dbDashboard = await Store.loadDbControlDashboard();
+        if (state.dbInspected) {
+          state.dbInspected = await Store.inspectCommunityDb(state.dbInspected.commId);
+        }
+        toast('Database refreshed.', 'info');
+        render();
+      } catch (err) {
+        toast(Store.formatError(err), 'error');
+      }
+    });
+
+    document.getElementById('dbc-search-input')?.addEventListener('input', (e) => {
+      state.dbSearch = e.target.value;
+      const pos = e.target.selectionStart;
+      render();
+      const inp = document.getElementById('dbc-search-input');
+      if (inp) {
+        inp.focus();
+        if (typeof pos === 'number') inp.setSelectionRange(pos, pos);
+      }
+    });
+
+    document.querySelectorAll('[data-db-approve]').forEach((b) => {
+      b.addEventListener('click', async () => {
+        const cid = b.getAttribute('data-db-approve');
+        b.disabled = true;
+        try {
+          await Store.reviewCommunityApproval(cid, 'approved');
+          const c = (state.dbDashboard?.communities || []).find((x) => x.id === cid);
+          if (c) c.approvalStatus = 'approved';
+          toast('Host community approved.', 'success');
+          render();
+        } catch (err) {
+          b.disabled = false;
+          toast(Store.formatError(err), 'error');
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-db-reject]').forEach((b) => {
+      b.addEventListener('click', async () => {
+        const cid = b.getAttribute('data-db-reject');
+        b.disabled = true;
+        try {
+          await Store.reviewCommunityApproval(cid, 'rejected');
+          const c = (state.dbDashboard?.communities || []).find((x) => x.id === cid);
+          if (c) c.approvalStatus = 'rejected';
+          toast('Community set to rejected/suspended.', 'info');
+          render();
+        } catch (err) {
+          b.disabled = false;
+          toast(Store.formatError(err), 'error');
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-db-inspect]').forEach((b) => {
+      b.addEventListener('click', async () => {
+        const cid = b.getAttribute('data-db-inspect');
+        b.disabled = true;
+        try {
+          state.dbInspected = await Store.inspectCommunityDb(cid);
+          render();
+          document.getElementById('db-inspect-panel')?.scrollIntoView({ behavior: 'smooth' });
+        } catch (err) {
+          b.disabled = false;
+          toast(Store.formatError(err), 'error');
+        }
+      });
+    });
+
+    document.getElementById('db-inspect-close')?.addEventListener('click', () => {
+      state.dbInspected = null;
+      render();
+    });
+
+    document.querySelectorAll('[data-db-del]').forEach((b) => {
+      b.addEventListener('click', async () => {
+        const cid = b.getAttribute('data-db-del');
+        const code = b.getAttribute('data-db-code');
+        b.disabled = true;
+        try {
+          await Store.deleteCommunityCascade(cid, code);
+          state.dbDashboard = await Store.loadDbControlDashboard();
+          if (state.dbInspected?.commId === cid) state.dbInspected = null;
+          toast('Community & database records deleted.', 'info');
+          render();
+        } catch (err) {
+          b.disabled = false;
+          toast(Store.formatError(err), 'error');
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-db-del-stu]').forEach((b) => {
+      b.addEventListener('click', async () => {
+        const em = b.getAttribute('data-db-del-stu');
+        const uid = b.getAttribute('data-db-del-uid');
+        const cid = b.getAttribute('data-db-del-comm');
+        b.disabled = true;
+        try {
+          await Store.removeStudentInvite(cid, em, uid);
+          state.dbInspected = await Store.inspectCommunityDb(cid);
+          state.dbDashboard = await Store.loadDbControlDashboard();
+          toast(`Deleted ${em} from database.`, 'info');
+          render();
+        } catch (err) {
+          b.disabled = false;
+          toast(Store.formatError(err), 'error');
+        }
+      });
+    });
+  }
+
+  function render() {
+    if (!state.verifiedOwner || !state.ownerUser) renderAuthGate();
+    else renderAdminConsole();
+  }
+
+  render();
+
+  const init = Config.initFirebase();
+  if (!init.ready) {
+    state.isBooting = false;
+    state.authError = 'Could not load authentication SDK.';
+    render();
+  } else {
+    Store.subscribeAuth(async (fbUser) => {
+      if (state.authBusy) return;
+      try {
+        if (!fbUser) {
+          state.verifiedOwner = false;
+          state.ownerUser = null;
+          state.dbDashboard = null;
+          state.dbInspected = null;
+          state.isBooting = false;
+          render();
+          return;
+        }
+        const check = await Store.checkPlatformOwner(fbUser.uid).catch(() => ({ isOwner: false }));
+        if (!check.isOwner) {
+          state.verifiedOwner = false;
+          state.ownerUser = null;
+          state.dbDashboard = null;
+          state.dbInspected = null;
+          state.authError = 'Signed-in account does not have Platform Owner permissions.';
+          await Store.signOut().catch(() => {});
+          state.isBooting = false;
+          render();
+          return;
+        }
+        state.ownerUser = check.owner;
+        state.verifiedOwner = true;
+        state.authError = '';
+        state.dbDashboard = await Store.loadDbControlDashboard();
+        state.isBooting = false;
+        render();
+      } catch (err) {
+        state.verifiedOwner = false;
+        state.ownerUser = null;
+        state.isBooting = false;
+        state.authError = Store.formatError(err);
+        render();
+      }
+    });
+  }
+  if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+    const preventMultiTouchZoom = (ev) => {
+      if (ev.touches && ev.touches.length > 1) ev.preventDefault();
+    };
+    document.addEventListener('touchstart', preventMultiTouchZoom, { passive: false });
+    document.addEventListener('touchmove', preventMultiTouchZoom, { passive: false });
+    ['gesturestart', 'gesturechange', 'gestureend'].forEach((evt) => {
+      document.addEventListener(evt, (ev) => ev.preventDefault(), { passive: false });
+    });
+  }
+})();
+  </script>
+</body>
+</html>
